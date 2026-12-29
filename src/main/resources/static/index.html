@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="LifeShield helps you explore life insurance options and protect the people who matter most." />
+    <title>LifeShield — Protect What Matters</title>
+    <style>
+        :root {
+            --navy: #102b46;
+            --navy-deep: #0a2036;
+            --gold: #d7ad62;
+            --cream: #f7f5ef;
+            --ink: #172b3d;
+            --muted: #647383;
+            --white: #fff;
+            --line: #e5e8eb;
+            --shadow: 0 18px 50px rgba(16, 43, 70, .10);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font: inherit; }
+        .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+        .topbar { background: var(--navy-deep); color: #dce5ec; font-size: .8rem; padding: 8px 0; }
+        .topbar .container { display: flex; justify-content: space-between; gap: 16px; }
+        header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(16,43,70,.08); }
+        .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.28rem; letter-spacing: -.04em; color: var(--navy); }
+        .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: var(--navy); background: var(--gold); font-size: 1.15rem; }
+        .nav-links { display: flex; align-items: center; gap: 28px; color: #435365; font-size: .91rem; font-weight: 550; }
+        .nav-links a:hover { color: #a47731; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 7px; padding: 12px 20px; background: var(--gold); color: var(--navy-deep); font-weight: 750; cursor: pointer; transition: .2s ease; }
+        .btn:hover { transform: translateY(-2px); filter: brightness(.97); }
+        .btn-dark { background: var(--navy); color: white; }
+        .menu-toggle { display: none; background: none; border: 0; font-size: 1.6rem; color: var(--navy); cursor: pointer; }
+        .hero { background: linear-gradient(90deg, rgba(7,28,48,.91) 0%, rgba(7,28,48,.76) 48%, rgba(7,28,48,.18) 100%), url('https://images.unsplash.com/photo- family?auto=format&fit=crop&w=2000&q=85'); background-image: linear-gradient(90deg, rgba(7,28,48,.92) 0%, rgba(7,28,48,.78) 48%, rgba(7,28,48,.2) 100%), url('https://images.unsplash.com/photo- family?auto=format&fit=crop&w=2000&q=85'); background-color: #193b58; background-size: cover; background-position: center; min-height: 620px; display: flex; align-items: center; }
+        .hero-content { max-width: 650px; padding: 92px 0 110px; color: white; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--gold); font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; margin-bottom: 18px; }
+        .eyebrow:before { content: ""; width: 28px; height: 1px; background: currentColor; }
+        h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(3rem, 6vw, 5.25rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 500; margin-bottom: 22px; }
+        .hero p { max-width: 540px; color: #e0e8ee; font-size: 1.08rem; margin-bottom: 30px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+        .btn-outline { color: white; border: 1px solid rgba(255,255,255,.55); background: transparent; }
+        .trust-strip { background: var(--cream); padding: 27px 0; }
+        .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+        .trust-item { display: flex; align-items: center; gap: 12px; color: var(--navy); font-size: .92rem; font-weight: 700; }
+        .trust-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: white; color: #a47731; font-size: 1.2rem; }
+        section { padding: 96px 0; }
+        .section-heading { max-width: 650px; margin: 0 auto 46px; text-align: center; }
+        .section-heading .eyebrow { color: #a47731; }
+        h2 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); font-weight: 500; letter-spacing: -.035em; font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1.12; margin-bottom: 14px; }
+        .section-heading p { color: var(--muted); }
+        .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .plan-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: white; transition: .25s ease; }
+        .plan-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: transparent; }
+        .plan-image { height: 175px; background-size: cover; background-position: center; position: relative; }
+        .plan-image:after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,30,50,.25), transparent); }
+        .plan-body { padding: 22px; }
+        .plan-body .symbol { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: #f6f0e5; color: #9a6d2c; font-size: 1.2rem; margin-bottom: 15px; }
+        h3 { color: var(--navy); font-size: 1.13rem; margin-bottom: 8px; }
+        .plan-body p { color: var(--muted); font-size: .9rem; min-height: 68px; }
+        .text-link { display: inline-block; margin-top: 16px; color: #9a6d2c; font-size: .88rem; font-weight: 800; }
+        .why { background: var(--cream); }
+        .why-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; }
+        .why-photo { min-height: 490px; border-radius: 14px; background: linear-gradient(0deg, rgba(10,32,54,.08), rgba(10,32,54,.08)), url('https://images.unsplash.com/photo- family?auto=format&fit=crop&w=1000&q=85') center/cover; background-color: #d7d9d5; }
+        .why-copy .eyebrow { color: #a47731; }
+        .why-copy h2 { max-width: 500px; }
+        .why-copy > p { color: var(--muted); margin-bottom: 26px; }
+        .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .benefit { display: flex; gap: 12px; align-items: flex-start; }
+        .check { color: #a47731; font-weight: 900; font-size: 1.15rem; }
+        .benefit strong { display: block; color: var(--navy); font-size: .94rem; }
+        .benefit span:last-child { color: var(--muted); font-size: .82rem; }
+        .about-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 75px; align-items: center; }
+        .about-number { font-family: Georgia, serif; font-size: 6rem; color: var(--gold); line-height: 1; }
+        .about-note { color: var(--muted); max-width: 270px; }
+        .about-copy p { color: var(--muted); margin: 0 0 18px; }
+        .cta { padding: 72px 0; background: var(--navy); color: white; text-align: center; }
+        .cta h2 { color: white; max-width: 680px; margin: 0 auto 14px; }
+        .cta p { color: #d3dce4; margin-bottom: 25px; }
+        .contact { background: #fbfcfd; }
+        .contact-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: start; }
+        .contact-copy p { color: var(--muted); margin-bottom: 25px; }
+        .contact-detail { margin: 15px 0; color: #435365; }
+        .contact-detail strong { color: var(--navy); display: block; }
+        form { padding: 30px; border-radius: 13px; background: white; border: 1px solid var(--line); box-shadow: var(--shadow); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+        label { display: block; color: var(--navy); font-size: .84rem; font-weight: 700; margin-bottom: 7px; }
+        input, select, textarea { width: 100%; border: 1px solid #dce2e7; border-radius: 6px; padding: 12px 13px; outline: none; color: var(--ink); background: white; }
+        input:focus, select:focus, textarea:focus { border-color: #b98b43; box-shadow: 0 0 0 3px rgba(215,173,98,.16); }
+        .field-full { grid-column: 1 / -1; }
+        textarea { min-height: 100px; resize: vertical; }
+        .form-note { color: var(--muted); font-size: .75rem; margin-top: 12px; }
+        footer { background: var(--navy-deep); color: #cbd5df; padding: 48px 0 20px; }
+        .footer-main { display: flex; justify-content: space-between; gap: 40px; padding-bottom: 35px; }
+        footer .brand { color: white; margin-bottom: 13px; }
+        .footer-about { max-width: 350px; color: #aebdca; font-size: .88rem; }
+        .footer-links h4 { color: white; margin-bottom: 13px; }
+        .footer-links a { display: block; color: #aebdca; font-size: .88rem; margin: 7px 0; }
+        .footer-links a:hover { color: var(--gold); }
+        .copyright { border-top: 1px solid rgba(255,255,255,.12); padding-top: 18px; font-size: .78rem; color: #91a2b1; display: flex; justify-content: space-between; gap: 15px; }
+        .notice { font-size: .72rem; color: #91a2b1; max-width: 700px; margin-top: 16px; }
+        @media (max-width: 900px) {
+            .nav-links { gap: 16px; }
+            .plans { grid-template-columns: repeat(2, 1fr); }
+            .why-layout, .about-layout, .contact-layout { gap: 38px; }
+            .trust-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 680px) {
+            .container { width: min(100% - 30px, 1160px); }
+            .topbar .container { justify-content: center; text-align: center; }
+            .topbar span:last-child { display: none; }
+            .nav { min-height: 66px; }
+            .menu-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 22px 24px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
+            .nav-links.open { display: flex; }
+            .nav-links .btn { width: 100%; }
+            .hero { min-height: 570px; background-position: 60% center; }
+            .hero-content { padding: 75px 0; }
+            .hero p { font-size: 1rem; }
+            section { padding: 70px 0; }
+            .plans { grid-template-columns: 1fr; }
+            .plan-image { height: 190px; }
+            .why-layout, .about-layout, .contact-layout { grid-template-columns: 1fr; }
+            .why-photo { min-height: 330px; order: 2; }
+            .benefits { grid-template-columns: 1fr; }
+            .about-layout { gap: 25px; }
+            .about-number { font-size: 4.8rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .field-full { grid-column: auto; }
+            form { padding: 22px; }
+            .footer-main { flex-wrap: wrap; }
+            .copyright { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="topbar"><div class="container"><span>Thoughtful protection for every tomorrow</span><span>Need help? Speak with our team: +91 98765 43210</span></div></div>
+<header>
+    <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#home"><span class="brand-mark">✦</span>LifeShield</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a><a href="#plans">Our Plans</a><a href="#why">Why LifeShield</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+            <a class="btn" href="#contact">Get Protected</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="container"><div class="hero-content">
+            <div class="eyebrow">A promise for tomorrow</div>
+            <h1>Protect what matters most.</h1>
+            <p>Your family's future deserves thoughtful planning. Explore life insurance options that can help provide financial support for the people you love.</p>
+            <div class="hero-actions"><a class="btn" href="#plans">Explore Our Plans&nbsp; →</a><a class="btn btn-outline" href="#about">Our Story</a></div>
+        </div></div>
+    </section>
+
+    <div class="trust-strip"><div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">⌂</span>Family-first approach</div>
+        <div class="trust-item"><span class="trust-icon">◇</span>Plan options for different needs</div>
+        <div class="trust-item"><span class="trust-icon">✓</span>Clear, helpful guidance</div>
+        <div class="trust-item"><span class="trust-icon">♡</span>Support when you need it</div>
+    </div></div>
+
+    <section id="plans"><div class="container">
+        <div class="section-heading"><div class="eyebrow">Find your fit</div><h2>Protection for every stage of life.</h2><p>Explore broad types of life insurance and savings-oriented plans. The right choice depends on your goals, needs and policy terms.</p></div>
+        <div class="plans">
+            <article class="plan-card"><div class="plan-image" style="background-image:url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80')"></div><div class="plan-body"><div class="symbol">♡</div><h3>Term Life Insurance</h3><p>Explore time-bound life cover designed to provide financial support to your chosen beneficiaries if the insured person passes away during the policy term.</p><a class="text-link" href="#contact">Learn more →</a></div></article>
+            <article class="plan-card"><div class="plan-image" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80')"></div><div class="plan-body"><div class="symbol">↗</div><h3>Savings Plans</h3><p>Review insurance-linked savings options that may help you work towards planned financial milestones, subject to policy conditions.</p><a class="text-link" href="#contact">Learn more →</a></div></article>
+            <article class="plan-card"><div class="plan-image" style="background-image:url('https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?auto=format&fit=crop&w=900&q=80')"></div><div class="plan-body"><div class="symbol">☀</div><h3>Retirement Plans</h3><p>Explore options intended to help you plan for income needs and financial stability during your retirement years.</p><a class="text-link" href="#contact">Learn more →</a></div></article>
+            <article class="plan-card"><div class="plan-image" style="background-image:url('https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=900&q=80')"></div><div class="plan-body"><div class="symbol">✧</div><h3>Child Future Plans</h3><p>Consider ways to plan financially for important future milestones in your child's education and life.</p><a class="text-link" href="#contact">Learn more →</a></div></article>
+        </div>
+    </div></section>
+
+    <section class="why" id="why"><div class="container why-layout">
+        <div class="why-photo" role="img" aria-label="Family spending time together"></div>
+        <div class="why-copy"><div class="eyebrow">Why LifeShield</div><h2>More than a policy. A plan for peace of mind.</h2><p>Choosing life insurance is an important decision. We aim to make the process easier with clear information and guidance, so you can compare options with confidence.</p>
+            <div class="benefits">
+                <div class="benefit"><span class="check">✓</span><div><strong>Understand your options</strong><span>Information in simple language.</span></div></div>
+                <div class="benefit"><span class="check">✓</span><div><strong>Explore flexible choices</strong><span>Options for different life goals.</span></div></div>
+                <div class="benefit"><span class="check">✓</span><div><strong>Plan with clarity</strong><span>Know the key policy details.</span></div></div>
+                <div class="benefit"><span class="check">✓</span><div><strong>Get human support</strong><span>Ask questions before deciding.</span></div></div>
+            </div>
+        </div>
+    </div></section>
+
+    <section id="about"><div class="container about-layout">
+        <div><div class="about-number">01</div><p class="about-note">A more considered approach to protecting the people and plans that matter.</p></div>
+        <div class="about-copy"><div class="eyebrow">Our story</div><h2>Helping you plan for the people you love.</h2><p>At LifeShield, we believe financial protection should feel understandable and approachable. Life brings changes, responsibilities and new dreams; thoughtful planning can help you prepare for the unexpected.</p><p>Our aim is to help people learn about life insurance, compare available options and make decisions based on their own circumstances.</p><a class="btn btn-dark" href="#contact">Talk to our team</a></div>
+    </div></section>
+
+    <section class="cta"><div class="container"><div class="eyebrow">Start with a conversation</div><h2>Your family's tomorrow is worth planning for.</h2><p>Take a first step towards understanding your life insurance options.</p><a class="btn" href="#contact">Request a Consultation&nbsp; →</a></div></section>
+
+    <section class="contact" id="contact"><div class="container contact-layout">
+        <div class="contact-copy"><div class="eyebrow">Get in touch</div><h2>Let's talk about what matters to you.</h2><p>Share a few details and our team can get in touch to discuss your questions. This demo form does not submit information to a server.</p><div class="contact-detail"><strong>Call us</strong>+91 98765 43210</div><div class="contact-detail"><strong>Email</strong>hello@lifeshield.example</div><div class="contact-detail"><strong>Visit us</strong>Greater Noida, Uttar Pradesh, India</div></div>
+        <form id="consultForm">
+            <div class="form-grid">
+                <div><label for="name">Full name</label><input id="name" name="name" type="text" placeholder="Your name" required /></div>
+                <div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="Your phone number" required /></div>
+                <div><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" /></div>
+                <div><label for="interest">I'm interested in</label><select id="interest" name="interest"><option>Term life insurance</option><option>Savings plan</option><option>Retirement plan</option><option>Child future plan</option><option>Not sure yet</option></select></div>
+                <div class="field-full"><label for="message">How can we help?</label><textarea id="message" name="message" placeholder="Tell us what you'd like to know..."></textarea></div>
+                <div class="field-full"><button class="btn btn-dark" type="submit">Request a Call Back&nbsp; →</button><p class="form-note" id="formMessage">By submitting, you agree to be contacted about your enquiry. Please don't include sensitive personal or financial information.</p></div>
+            </div>
+        </form>
+    </div></section>
+</main>
+
+<footer><div class="container">
+    <div class="footer-main"><div><a class="brand" href="#home"><span class="brand-mark">✦</span>LifeShield</a><p class="footer-about">Thoughtful conversations and clear information to help you explore life insurance for the people and plans that matter.</p></div>
+        <div class="footer-links"><h4>Explore</h4><a href="#plans">Our Plans</a><a href="#why">Why LifeShield</a><a href="#about">About Us</a></div>
+        <div class="footer-links"><h4>Get in touch</h4><a href="#contact">Contact</a><a href="#contact">Request a Consultation</a></div>
+    </div>
+    <div class="copyright"><span>© 2026 LifeShield. Demo website. All rights reserved.</span><span>Privacy · Terms</span></div>
+    <p class="notice">Disclaimer: LifeShield is a fictional demo brand for website design purposes, not an insurance provider. Plan descriptions are general illustrations, not product offers or financial advice. Actual benefits, exclusions, eligibility, premiums and terms depend on the insurer and policy documents. Consult an appropriately licensed insurance professional before purchasing a policy.</p>
+</div></footer>
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+    }));
+    document.getElementById('consultForm').addEventListener('submit', event => {
+        event.preventDefault();
+        document.getElementById('formMessage').textContent = 'Thanks for your interest! This is a front-end demo, so your details have not been sent. Connect this form to a secure backend to receive enquiries.';
+        document.getElementById('formMessage').style.color = '#24724b';
+    });
+</script>
+</body>
+</html>
